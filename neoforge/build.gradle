@@ -60,9 +60,9 @@ dependencies {
 
     common(project(path: ':common')) { transitive false }
     shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')
-    implementation("de.erdbeerbaerlp:dcintegration.common:$rootProject.core_version")
-    forgeRuntimeLibrary("de.erdbeerbaerlp:dcintegration.common:$rootProject.core_version")
-    shadowBundle("de.erdbeerbaerlp:dcintegration.common:$rootProject.core_version")
+    implementation(project(path: ':core', configuration: 'coreShaded'))
+    forgeRuntimeLibrary(project(path: ':core', configuration: 'coreShaded'))
+    shadowBundle(project(path: ':core', configuration: 'coreShaded'))
 
     //Dynmap-API
     api('com.github.webbukkit:DynmapCoreAPI:2.5')

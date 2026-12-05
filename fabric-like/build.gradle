@@ -8,7 +8,7 @@ dependencies {
 
     compileOnly(project(path: ':common')) { transitive false }
 
-    api "de.erdbeerbaerlp:dcintegration.common:$rootProject.core_version"
+    api(project(path: ':core', configuration: 'coreShaded'))
 
     api("me.lucko:fabric-permissions-api:$rootProject.fabric_permissions_api")
     api "eu.pb4:placeholder-api:$rootProject.placeholder_api"

@@ -9,6 +9,7 @@ pluginManagement {
 
 rootProject.name = 'dcintegration'
 
+include 'core'
 include 'common'
 include 'fabric'
 include 'fabric-like'

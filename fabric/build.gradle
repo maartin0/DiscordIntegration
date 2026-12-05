@@ -51,7 +51,7 @@ dependencies {
     common(project(path: ':fabric-like')) { transitive false }
     shadowBundle project(path: ':fabric-like', configuration: 'transformProductionFabric')
 
-    include "de.erdbeerbaerlp:dcintegration.common:$rootProject.core_version"
+    include(project(path: ':core', configuration: 'coreShaded'))
 
     include(api("me.lucko:fabric-permissions-api:$rootProject.fabric_permissions_api"))
     api include("eu.pb4:placeholder-api:$rootProject.placeholder_api")

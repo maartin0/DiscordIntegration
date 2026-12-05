@@ -2,6 +2,8 @@
 /.gradle/
 /common/.gradle/
 /common/build/
+/core/.gradle/
+/core/build/
 /fabric/.gradle/
 /fabric/build/
 /neoforge/.gradle/
