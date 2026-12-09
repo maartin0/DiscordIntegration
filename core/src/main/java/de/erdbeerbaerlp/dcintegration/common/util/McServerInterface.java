@@ -122,4 +122,13 @@ public interface McServerInterface {
      */
     boolean isPlayerVanish(UUID player);
 
+    /**
+     * Disconnects a player from the server. Does nothing if the player is not online.<br>
+     * Safe to call from any thread.
+     *
+     * @param player {@link UUID} of the player to kick
+     * @param reason Kick message shown to the player (supports legacy § color codes)
+     */
+    void kickPlayer(UUID player, String reason);
+
 }

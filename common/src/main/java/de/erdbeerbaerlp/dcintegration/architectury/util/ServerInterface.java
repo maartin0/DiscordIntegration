@@ -206,6 +206,14 @@ public class ServerInterface implements McServerInterface {
     public boolean isPlayerVanish(UUID player) {
         return checkVanish(player);
     }
+
+    @Override
+    public void kickPlayer(UUID player, String reason) {
+        server.execute(() -> {
+            final ServerPlayer p = server.getPlayerList().getPlayer(player);
+            if (p != null) p.connection.disconnect(net.minecraft.network.chat.Component.literal(reason));
+        });
+    }
     @ExpectPlatform
     private static boolean checkVanish(UUID player) {
         throw new AssertionError();

@@ -109,6 +109,15 @@ public class Localization {
         @TomlComment({"Sent when attempting to use personal commands while not linked", "PLACEHOLDERS:", "%method% - The currently enabled method for linking"})
         public String notLinked = "Your account is not linked! Link it first using %method%";
 
+        @TomlComment({"Sent to the user when /unlink removed their link", "PLACEHOLDERS:", "%player% - The in-game player name"})
+        public String unlinkSuccessful = "Your account is no longer linked with %player%";
+
+        @TomlComment({"Sent to the user when /unlink fails"})
+        public String unlinkFailed = "Account unlink failed";
+
+        @TomlComment({"Kick message shown to a player whose account got unlinked while online", "No effect if discord whitelist is off"})
+        public String unlinkedKick = "§cYour Minecraft account was unlinked from Discord.\nLink it again to rejoin the server.";
+
 
         @TomlComment({"Message of the link method in whitelist mode", "Used by %method% placeholder"})
         public String linkMethodWhitelistCode = "joining the server and then using `/link <whitelist-code>` here";
@@ -231,6 +240,7 @@ public class Localization {
             public String list = "Lists all players currently online";
             public String link = "Links your Discord account with your Minecraft account";
             public String whitelist = "Whitelists you on the server by linking with Discord";
+            public String unlink = "Unlinks your Discord account from your Minecraft account";
             public String linkcheck = "Shows info about an linked discord user or an in-game player";
         }
     }

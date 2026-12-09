@@ -42,6 +42,7 @@ public class CommandRegistry {
             registerCommand(new CommandSettings());
             registerCommand(new CommandLinkcheck());
             registerCommand(new CommandLink());
+            registerCommand(new CommandUnlink());
         }
         registerConfigCommands();
     }

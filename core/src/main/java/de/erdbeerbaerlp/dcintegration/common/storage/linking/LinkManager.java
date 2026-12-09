@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.stream.JsonReader;
 import de.erdbeerbaerlp.dcintegration.common.DiscordIntegration;
 import de.erdbeerbaerlp.dcintegration.common.storage.Configuration;
+import de.erdbeerbaerlp.dcintegration.common.storage.Localization;
 import org.apache.commons.collections4.KeyValue;
 import org.apache.commons.collections4.keyvalue.DefaultKeyValue;
 
@@ -86,7 +87,8 @@ public class LinkManager {
     }
 
     /**
-     * Unlinks a player from the local database
+     * Unlinks a player from the local database.<br>
+     * In whitelist mode, the unlinked player is kicked from the server if they are online.
      *
      * @param discordID discord ID of the player to unlink
      * @return true if the unlink process was successful
@@ -94,9 +96,23 @@ public class LinkManager {
     public static boolean unlinkPlayer(String discordID) {
         if (!DiscordIntegration.INSTANCE.getServerInterface().isOnlineMode()) return false;
         if (!Configuration.instance().linking.enableLinking) return false;
-        linkCache.removeIf(link -> link.discordID.equals(discordID));
+        final PlayerLink link = getLink(discordID, null);
+        linkCache.removeIf(l -> l.discordID.equals(discordID));
         DiscordIntegration.INSTANCE.getDatabaseInterface().removeLink(discordID);
+        if (link != null && Configuration.instance().linking.whitelistMode) {
+            kickIfOnline(link.mcPlayerUUID);
+            kickIfOnline(link.floodgateUUID);
+        }
         return true;
+    }
+
+    private static void kickIfOnline(final String uuid) {
+        if (uuid == null || uuid.isEmpty()) return;
+        try {
+            DiscordIntegration.INSTANCE.getServerInterface().kickPlayer(UUID.fromString(uuid), Localization.instance().linking.unlinkedKick);
+        } catch (IllegalArgumentException e) {
+            DiscordIntegration.LOGGER.warn("Not kicking unlinked player: invalid UUID " + uuid);
+        }
     }
 
     /**
