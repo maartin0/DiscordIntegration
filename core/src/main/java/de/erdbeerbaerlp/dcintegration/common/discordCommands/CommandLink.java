@@ -74,6 +74,8 @@ public class CommandLink extends DiscordCommand {
                 }
             } catch (NumberFormatException nfe) {
                 reply.thenAccept((c) -> c.editOriginal(Localization.instance().linking.linkNumberNAN).queue());
+            } catch (IllegalArgumentException e) { // LinkManager: "One link side already exists"
+                reply.thenAccept((c) -> c.editOriginal(Localization.instance().linking.linkFailed).queue());
             } catch (Exception e) {
                 e.printStackTrace();
             }
