@@ -15,7 +15,6 @@ import de.erdbeerbaerlp.dcintegration.common.util.MessageUtils;
 import de.erdbeerbaerlp.dcintegration.common.util.MinecraftPermission;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permission;
@@ -40,7 +39,7 @@ public class CommandManagerMixin {
     public void execute(ParseResults<CommandSourceStack> parseResults, String command, CallbackInfo ci) {
         final CommandSourceStack source = parseResults.getContext().getSource();
         String name = source.getTextName();
-        var lookup = VanillaRegistries.createWorldLookup();
+        var lookup = source.getServer().registryAccess();
         command = command.replaceFirst(Pattern.quote("/"), "");
         if (DiscordIntegration.INSTANCE != null) {
             if (!Configuration.instance().commandLog.channelID.equals("0")) {
